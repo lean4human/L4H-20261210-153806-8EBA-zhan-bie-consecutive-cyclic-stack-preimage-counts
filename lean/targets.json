@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153806-8EBA-zhan-bie-consecutive-cyclic-stack-preimage-counts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge 4$, let $m=\\lfloor n/2\\rfloor$ and set\n$$y_n=(1,2,\\ldots,m,n,n-1,\\ldots,m+1).$$\nLet $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$, and let $T$ be the consecutive cyclic stack map defined below. Zhan and Bie’s Conjecture 3 states that for each even $n\\ge 4$ there is exactly one $\\pi\\in S_n$ such that $T(\\pi)=y_n$. Conjecture 4 states that for each odd $n\\ge 4$ there are exactly $\\lceil n/2\\rceil$ such permutations.",
+          "title": "Preimage counts for a consecutive cyclic pattern-avoiding stack (Zhan and Bie’s Conjectures 3 and 4)",
+          "value": "The two counts give the exact size of the fibre over the same family of outputs at every even and odd length."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 4$ 为整数，令 $m=\\lfloor n/2\\rfloor$，并记\n$$y_n=(1,2,\\ldots,m,n,n-1,\\ldots,m+1).$$\n令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，$T$ 为下文定义的连续循环栈映射。Zhan 与 Bie 的猜想 3 断言，对每个偶数 $n\\ge 4$，恰有一个排列 $\\pi\\in S_n$ 满足 $T(\\pi)=y_n$。猜想 4 断言，对每个奇数 $n\\ge 4$，恰有 $\\lceil n/2\\rceil$ 个这样的排列。",
+          "title": "连续循环模式规避栈的原像计数（Zhan–Bie 猜想 3 和 4）",
+          "value": "这两项计数给出同一族输出排列在所有偶数和奇数长度下的原像个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Zhan",
+          "Stella Bie"
+        ],
+        "locator": "§4 (Future Directions), p. 12, Conjectures 3 and 4. See §1, p. 4, Figure 3 for the consecutive cyclic stack map.",
+        "path": "README.md",
+        "prior_credit": "Alex Zhan and Stella Bie proposed the two counts in Conjectures 3 and 4. Trureturing proved both counts in zhan_bie_conjectures_3_4 (CyclicStackPreimages.lean, lines 225–229).",
+        "revision": "fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
+        "sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb"
+      },
+      "state": "preparing",
+      "target_digest": "f5fc5b366ea4f221768bf81c0a390dc19bfe7db2e4253865a36540090863f196"
+    }
+  }
 }
