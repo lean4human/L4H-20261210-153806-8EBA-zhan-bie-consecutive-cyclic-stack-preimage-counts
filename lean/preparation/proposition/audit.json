@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to four the ranges give (1,2,4,3). At n equal to five they give (1,2,5,4,3).",
+      "clause": "output-permutation",
+      "conclusion": "Concatenation puts the ascending low block before the descending high block ending at m+1, exactly as displayed.",
+      "definitions": "Natural division by two gives the floor m. The first range lists 1 through m and the second range lists m+1 through n before reversal.",
+      "dependencies": "The construction uses natural division, List.range', reversal and concatenation from Mathlib and Lean.",
+      "hypotheses": "The source domain n at least four implies m at least two and both displayed blocks are nonempty.",
+      "nonvacuity": "The ranges partition the labels 1 through n and have total length n. Thus the specified output is a permutation at every admissible size.",
+      "quantifiers": "For each integer n at least four the manuscript defines a single output word. Lean defines the same word for natural n and uses it at both source parities.",
+      "scope_and_credit": "The same output appears in §4 Conjecture 2 and in both fibre counts. The image prefix optimization in Conjecture 2 is a separate claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive labels begin at one and end at n at the smallest source sizes four and five and throughout the quantified domain.",
+      "clause": "permutation-domain-and-fibre",
+      "conclusion": "Filtering by equality selects all and only the inputs mapping to the specified output. The length counts distinct inputs.",
+      "definitions": "The first argument of List.range' is the first label and the second is the length. Permutations of this distinct list enumerate the source set once each.",
+      "dependencies": "List.permutations, filtering and decidable equality of natural-number lists implement the finite enumeration in Mathlib.",
+      "hypotheses": "Membership in the fibre requires exactly that the input is a permutation of these labels and that its stack output equals the specified list.",
+      "nonvacuity": "The identity word belongs to the permutation domain at each n. Fibre membership remains the substantive condition tested by the filter.",
+      "quantifiers": "For each size n the enumeration ranges over every permutation of the labels from 1 through n.",
+      "scope_and_credit": "The input fibre comes from §4 Conjectures 3 and 4. The paper’s Sort notation in §2 is defined specifically for the identity output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The drain bypasses the predicate for the empty stack and for a singleton because those cases have no triple to check.",
+      "clause": "consecutive-cyclic-test",
+      "conclusion": "The Boolean is true exactly for the three cyclic rotations of 123 among the possible relative orders.",
+      "definitions": "The relative orders 123, 231 and 312 correspond respectively to x<a<b, b<x<a and a<b<x. The three Lean disjuncts express these comparisons.",
+      "dependencies": "The Boolean uses decide on strict natural-number comparisons and their conjunctions and disjunction.",
+      "hypotheses": "The input is a permutation, so its entries are distinct. The stack exposes a triple for this test when at least two entries are present.",
+      "nonvacuity": "Distinct entries can give each relative order. For example, (x,a,b) equal to (1,2,3) gives a true test and (1,3,2) gives a false test.",
+      "quantifiers": "The test applies to each incoming x and the two consecutive entries at the stack top, denoted a and b in top-first order.",
+      "scope_and_credit": "The cyclic rotations come from §1 and §2. Figure 3 fixes the consecutive stack orientation for the map used in the two conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A false test preserves the full stack at that step. A short stack also returns immediately with no additional pops.",
+      "clause": "retest-and-push",
+      "conclusion": "The drain emits forced pops in order and the process pushes x by consing it onto the residual stack before reading the next input.",
+      "definitions": "A true test emits the current top a and recurses on the stack beginning with b. The drain returns the emitted prefix and the residual stack.",
+      "dependencies": "zhanBieDrain uses the Boolean predicate and structurally shortens its stack argument, while zhanBieProcess consumes the remaining input.",
+      "hypotheses": "The recursive branch is enabled only for a stack with at least two entries and a forbidden relative order on the proposed triple.",
+      "nonvacuity": "For input 321, the final incoming 1 meets the top entries 2 then 3, so the 123 test forces 2 out. The same incoming 1 is then pushed onto the singleton stack.",
+      "quantifiers": "The drain performs this rule for each successive input x, with repeated tests on that same x while each pop shortens the stack.",
+      "scope_and_credit": "The repeated pop rule follows the §1 definition of the consecutive map and is illustrated by Figure 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For empty input the result is the initial empty stack. For a one-entry input the final flush returns the single entry.",
+      "clause": "stack-orientation-and-output",
+      "conclusion": "Returning the residual stack when the input is empty flushes it top-first. Together with the emitted prefixes this gives T of the input.",
+      "definitions": "The explicit empty initial stack and the top-first list representation encode the reading convention. Emitted prefixes are appended in order.",
+      "dependencies": "zhanBieProcess uses the drain from the previous clause, and zhanBieCyclicStackSort supplies the empty stack.",
+      "hypotheses": "The algorithm starts from an empty stack for each permutation and proceeds until the complete input is exhausted.",
+      "nonvacuity": "In Figure 3 the input 3124 leaves the stack in top-first order 4213 immediately before the flush. The return of that list gives the displayed output.",
+      "quantifiers": "Each input entry is consumed once from the head of the input list, and the empty input branch handles any residual stack.",
+      "scope_and_credit": "This is the consecutive s map of §1, p. 4. The paper defines the composed SC machine separately by adding the West map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n equal to four is m equal to two. The lower bound excludes n equal to two exactly as in the paper.",
+      "clause": "even-conjecture-3",
+      "conclusion": "Length equal to one expresses both existence and uniqueness of the input permutation attaining the specified output.",
+      "definitions": "The fibre is the full distinct list of permutations passing the equality test for the source output at length 2m.",
+      "dependencies": "The first conjunct uses the common stack, output word and permutation filter and assumes no image-prefix condition.",
+      "hypotheses": "The common binder imposes m at least two and no further hypothesis on the sizes or individual permutations.",
+      "nonvacuity": "The natural parameter m equal to two satisfies the guard. The fibre is determined by the stack equality on S4 independently of its requested size.",
+      "quantifiers": "Every even n at least four has a unique form 2m for a natural m at least two, and every such m gives an admissible n.",
+      "scope_and_credit": "Alex Zhan and Stella Bie posed this count in §4 Conjecture 3, p. 12. The first conjunct of the fixed Trureturing theorem proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed odd n is five, where m is two and the count is three. The even cutoff four creates no odd size at four.",
+      "clause": "odd-conjecture-4",
+      "conclusion": "Length equal to m+1 gives the requested exact odd cardinality. The equality includes the lower and upper bounds.",
+      "definitions": "The odd fibre uses the same stack and output family. The ceiling of half of 2m+1 is m+1 and the floor used for the output is m.",
+      "dependencies": "The second conjunct uses the common stack, output family, permutation filter and natural cardinality. It is independent of image-prefix optimization.",
+      "hypotheses": "The odd size has the common lower bound m at least two. The paper’s preceding paragraph frames this as a count of all inputs to that output.",
+      "nonvacuity": "At m equal to two the guard holds and S5 provides the input domain. Exact fibre size is a conclusion of the target.",
+      "quantifiers": "Every odd n at least four has a unique form 2m+1 for a natural m at least two, and every such m gives an admissible odd n.",
+      "scope_and_credit": "Alex Zhan and Stella Bie posed this count in §4 Conjecture 4, p. 12. The second conjunct of the fixed Trureturing theorem proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d833456d1dd1bdcea7ec9f8cacd01b0119ce82f627ac130cf4259817543be2e",
+  "repository": "lean4human/L4H-20261210-153806-8EBA-zhan-bie-consecutive-cyclic-stack-preimage-counts",
+  "reviewer_operation": "site-review-nHPbjTivCTxDR2DJ1kFO3l4eZibT7AGEIj4MyBEOLxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two source clauses in §4 p. 12 fix the same output and separate its exact fibre cardinality into even and odd lengths. The frozen manuscript gives both clauses and defines the consecutive cyclic stack of §1 Figure 3 on the permutation domain of §2. The Lean guard represents all admissible lengths by parity, and both cardinality equalities use the full permutation filter. The preceding conjecture about the longest prefix is independent and supplies no hypothesis to either count.",
+  "source_digest": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb",
+  "target_id": "proposition"
+}

@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 4$, let $m=\\lfloor n/2\\rfloor$ and set\n$$y_n=(1,2,\\ldots,m,n,n-1,\\ldots,m+1).$$",
+      "id": "output-permutation",
+      "lean_fragment": "def zhanBieOutput (n : ℕ) : List ℕ :=\n  List.range' 1 (n / 2) ++ (List.range' (n / 2 + 1) (n - n / 2)).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$, and let $T$ be the consecutive cyclic stack map defined below.",
+      "id": "permutation-domain-and-fibre",
+      "lean_fragment": "def zhanBieFibre (n : ℕ) : List (List ℕ) :=\n  (List.range' 1 n).permutations.filter fun input =>\n    decide (zhanBieCyclicStackSort input = zhanBieOutput n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With incoming entry $x$ and top two stack entries $a,b$ in that order, pop $a$ to the output if $(x,a,b)$ has relative order $123$, $231$, or $312$. Equivalently, pop if $x<a<b$, $b<x<a$, or $a<b<x$.",
+      "id": "consecutive-cyclic-test",
+      "lean_fragment": "def zhanBieForbidden (x a b : ℕ) : Bool :=\n  decide (x < a ∧ a < b ∨ b < x ∧ x < a ∨ a < b ∧ b < x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Retest the same $x$ after each pop. Push $x$ when the test fails or the stack has fewer than two entries.",
+      "id": "retest-and-push",
+      "lean_fragment": "def zhanBieDrain (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | a :: b :: stack =>\n      if zhanBieForbidden x a b then\n        let rest := zhanBieDrain x (b :: stack)\n        (a :: rest.1, rest.2)\n      else\n        ([], a :: b :: stack)\n  | stack => ([], stack)\n\n/-- Read the input left to right and flush the stack from the top. -/\ndef zhanBieProcess : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let step := zhanBieDrain x stack\n      step.1 ++ zhanBieProcess input (x :: step.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stack starts empty. Read $\\pi$ from left to right and read the stack from top to bottom. With incoming entry $x$ and top two stack entries $a,b$ in that order, pop $a$ to the output if $(x,a,b)$ has relative order $123$, $231$, or $312$. Equivalently, pop if $x<a<b$, $b<x<a$, or $a<b<x$. Retest the same $x$ after each pop. Push $x$ when the test fails or the stack has fewer than two entries. After consuming the input, pop all remaining entries to the output from the top. The resulting list is $T(\\pi)$.",
+      "id": "stack-orientation-and-output",
+      "lean_fragment": "def zhanBieProcess : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let step := zhanBieDrain x stack\n      step.1 ++ zhanBieProcess input (x :: step.2)\n\ndef zhanBieCyclicStackSort (input : List ℕ) : List ℕ :=\n  zhanBieProcess input []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhan and Bie’s Conjecture 3 states that for each even $n\\ge 4$ there is exactly one $\\pi\\in S_n$ such that $T(\\pi)=y_n$.",
+      "id": "even-conjecture-3",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    (zhanBieFibre (2 * m)).length = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 4 states that for each odd $n\\ge 4$ there are exactly $\\lceil n/2\\rceil$ such permutations.",
+      "id": "odd-conjecture-4",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    (zhanBieFibre (2 * m)).length = 1 ∧\n    (zhanBieFibre (2 * m + 1)).length = m + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the consecutive stack on lists, filters all permutations and expresses both parity counts in one proposition.",
+      "credit": "Alex Zhan and Stella Bie posed the counts in Conjectures 3 and 4 of their 2026 paper. The fixed Trureturing theorem zhan_bie_conjectures_3_4 proves both counts.",
+      "motivation": "The two conjectures ask how many inputs lead to one specified output of the consecutive cyclic stack at each admissible length.",
+      "statement": "For an integer $n\\ge 4$, let $m=\\lfloor n/2\\rfloor$ and set\n$$y_n=(1,2,\\ldots,m,n,n-1,\\ldots,m+1).$$\nLet $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$, and let $T$ be the consecutive cyclic stack map defined below. Zhan and Bie’s Conjecture 3 states that for each even $n\\ge 4$ there is exactly one $\\pi\\in S_n$ such that $T(\\pi)=y_n$. Conjecture 4 states that for each odd $n\\ge 4$ there are exactly $\\lceil n/2\\rceil$ such permutations.",
+      "title": "Preimage counts for a consecutive cyclic pattern-avoiding stack (Zhan and Bie’s Conjectures 3 and 4)"
+    },
+    "zh": {
+      "contribution": "Lean 题面用列表刻画连续循环栈，从全体排列中筛出指定输出的原像，再用同一个命题写出偶数和奇数长度的精确计数。",
+      "credit": "Alex Zhan 与 Stella Bie 在 2026 年的论文中提出猜想 3 和 4。Trureturing 的固定声明 zhan_bie_conjectures_3_4 证明了两个计数结论。",
+      "motivation": "这两个猜想询问在每个允许的长度下，有多少输入排列经连续循环栈得到同一个指定的输出排列。",
+      "statement": "设 $n\\ge 4$ 为整数，令 $m=\\lfloor n/2\\rfloor$，并记\n$$y_n=(1,2,\\ldots,m,n,n-1,\\ldots,m+1).$$\n令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，$T$ 为下文定义的连续循环栈映射。Zhan 与 Bie 的猜想 3 断言，对每个偶数 $n\\ge 4$，恰有一个排列 $\\pi\\in S_n$ 满足 $T(\\pi)=y_n$。猜想 4 断言，对每个奇数 $n\\ge 4$，恰有 $\\lceil n/2\\rceil$ 个这样的排列。",
+      "title": "连续循环模式规避栈的原像计数（Zhan–Bie 猜想 3 和 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153806-8EBA-zhan-bie-consecutive-cyclic-stack-preimage-counts",
+  "review_scope": {
+    "boundary_cases": "At m equal to two the even branch starts at n equal to four and the odd branch starts at n equal to five. The stack can push immediately when fewer than two entries remain.",
+    "correspondence": {
+      "conclusion": "The fibre has one element at even size and the ceiling of half the size at odd size. The second count becomes m+1 in Lean.",
+      "correspondence": "The floor, two output blocks, top-first pop rule and complete permutation filter preserve the source definitions and the direction from inputs to output.",
+      "definitions": "Section 1 and Figure 3 specify the top-first, consecutive cyclic stack. Section 2 specifies the permutation domain and rotation convention.",
+      "hypotheses": "The source requires n at least four and the designated parity. Lean expresses this by taking a natural m at least two at sizes 2m and 2m+1.",
+      "reviewer": "site-review-nHPbjTivCTxDR2DJ1kFO3l4eZibT7AGEIj4MyBEOLxs",
+      "scope": "The target contains the two independent parity counts on p. 12. The Schröder enumeration and the extremal-prefix conjecture on p. 11 are separate targets.",
+      "source_statement": "Integers 26 (2026), A15, §4, p. 12, Conjectures 3 and 4 state the even and odd preimage counts for the same output family."
+    },
+    "dependencies": "The target imports Mathlib and defines the stack, output and fibre directly. The solution cites the distinct fixed Trureturing declaration covering both conjuncts.",
+    "domains": "The size n at least four is a natural number in Lean. The input labels are the distinct integers from 1 to n, represented as lists of natural numbers.",
+    "nonvacuity": "The guard m at least two is satisfied by m equal to two. Each size has a well-defined nonempty permutation domain, and the cardinalities are substantive claims about its filtered fibre.",
+    "preparer": "site-publication-fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
+    "reviewer": "site-review-nHPbjTivCTxDR2DJ1kFO3l4eZibT7AGEIj4MyBEOLxs",
+    "source_sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb",
+    "target_digest": "f5fc5b366ea4f221768bf81c0a390dc19bfe7db2e4253865a36540090863f196"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Zhan",
+      "Stella Bie"
+    ],
+    "locator": "§4 (Future Directions), p. 12, Conjectures 3 and 4. See §1, p. 4, Figure 3 for the consecutive cyclic stack map.",
+    "path": "README.md",
+    "prior_credit": "Alex Zhan and Stella Bie proposed the two counts in Conjectures 3 and 4. Trureturing proved both counts in zhan_bie_conjectures_3_4 (CyclicStackPreimages.lean, lines 225–229).",
+    "revision": "fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
+    "sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb"
+  },
+  "source_digest": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb",
+  "sources": {
+    "README.md": {
+      "sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The three cyclic rotations of 123, tested with the stack top first. -/\ndef zhanBieForbidden (x a b : ℕ) : Bool :=\n  decide (x < a ∧ a < b ∨ b < x ∧ x < a ∨ a < b ∧ b < x)\n\n/-- Emit the forced pops and return the remaining stack. -/\ndef zhanBieDrain (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | a :: b :: stack =>\n      if zhanBieForbidden x a b then\n        let rest := zhanBieDrain x (b :: stack)\n        (a :: rest.1, rest.2)\n      else\n        ([], a :: b :: stack)\n  | stack => ([], stack)\n\n/-- Read the input left to right and flush the stack from the top. -/\ndef zhanBieProcess : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let step := zhanBieDrain x stack\n      step.1 ++ zhanBieProcess input (x :: step.2)\n\ndef zhanBieCyclicStackSort (input : List ℕ) : List ℕ :=\n  zhanBieProcess input []\n\n/-- The increasing lower half followed by the decreasing upper half. -/\ndef zhanBieOutput (n : ℕ) : List ℕ :=\n  List.range' 1 (n / 2) ++ (List.range' (n / 2 + 1) (n - n / 2)).reverse\n\ndef zhanBieFibre (n : ℕ) : List (List ℕ) :=\n  (List.range' 1 n).permutations.filter fun input =>\n    decide (zhanBieCyclicStackSort input = zhanBieOutput n)\n\n/-- Conjecture 3 for size 2m and Conjecture 4 for size 2m + 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    (zhanBieFibre (2 * m)).length = 1 ∧\n    (zhanBieFibre (2 * m + 1)).length = m + 1\n",
+    "state": "preparing",
+    "target_digest": "f5fc5b366ea4f221768bf81c0a390dc19bfe7db2e4253865a36540090863f196"
+  },
+  "target_id": "proposition"
+}

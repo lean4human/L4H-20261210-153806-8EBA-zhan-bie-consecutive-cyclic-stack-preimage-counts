@@ -24,6 +24,30 @@
           "value": "这两项计数给出同一族输出排列在所有偶数和奇数长度下的原像个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At m equal to two the even branch starts at n equal to four and the odd branch starts at n equal to five. The stack can push immediately when fewer than two entries remain.",
+        "correspondence": {
+          "conclusion": "The fibre has one element at even size and the ceiling of half the size at odd size. The second count becomes m+1 in Lean.",
+          "correspondence": "The floor, two output blocks, top-first pop rule and complete permutation filter preserve the source definitions and the direction from inputs to output.",
+          "definitions": "Section 1 and Figure 3 specify the top-first, consecutive cyclic stack. Section 2 specifies the permutation domain and rotation convention.",
+          "hypotheses": "The source requires n at least four and the designated parity. Lean expresses this by taking a natural m at least two at sizes 2m and 2m+1.",
+          "reviewer": "site-review-nHPbjTivCTxDR2DJ1kFO3l4eZibT7AGEIj4MyBEOLxs",
+          "scope": "The target contains the two independent parity counts on p. 12. The Schröder enumeration and the extremal-prefix conjecture on p. 11 are separate targets.",
+          "source_statement": "Integers 26 (2026), A15, §4, p. 12, Conjectures 3 and 4 state the even and odd preimage counts for the same output family."
+        },
+        "dependencies": "The target imports Mathlib and defines the stack, output and fibre directly. The solution cites the distinct fixed Trureturing declaration covering both conjuncts.",
+        "domains": "The size n at least four is a natural number in Lean. The input labels are the distinct integers from 1 to n, represented as lists of natural numbers.",
+        "evidence": {
+          "audit_sha256": "049fe1eff336acc5b5bc891fa0d90729f9d89130f8ae959bf6553cfc40dcc685",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d833456d1dd1bdcea7ec9f8cacd01b0119ce82f627ac130cf4259817543be2e"
+        },
+        "nonvacuity": "The guard m at least two is satisfied by m equal to two. Each size has a well-defined nonempty permutation domain, and the cardinalities are substantive claims about its filtered fibre.",
+        "preparer": "site-publication-fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
+        "reviewer": "site-review-nHPbjTivCTxDR2DJ1kFO3l4eZibT7AGEIj4MyBEOLxs",
+        "source_sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb",
+        "target_digest": "f5fc5b366ea4f221768bf81c0a390dc19bfe7db2e4253865a36540090863f196"
+      },
       "source": {
         "authors": [
           "Alex Zhan",
@@ -35,7 +59,7 @@
         "revision": "fae8c0a732c459531f8eb5e28e3a8e78040b3fb0",
         "sha256": "3496fd66ae40c734fde6a018b66a57dfb215b6484dbe19a4045e03ebd50cf5fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5fc5b366ea4f221768bf81c0a390dc19bfe7db2e4253865a36540090863f196"
     }
   }
